@@ -29,6 +29,10 @@ webUrl|a URL for where more detail can be found about this project|string (URL)|
 
 Clients that consume this XML should not rely on any optional attribute being present, and should degrade their functionality gracefully.
 
+Version 2 of the schema adds:
+* optional buildUrl which can point to the console log of a specific build.
+* New status types for build: `Unstable`, `Aborted` and `Not Build`
+
 ### Example
 
     <Projects>
@@ -55,7 +59,7 @@ Clients that consume this XML should not rely on any optional attribute being pr
 ### Schema
 
     <?xml version="1.0" encoding="UTF-8" ?>
-    <xs:schema elementFormDefault="qualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema version="2.0.0" elementFormDefault="qualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
     <xs:element name="Projects">
     <xs:complexType>
     <xs:sequence>
@@ -76,7 +80,10 @@ Clients that consume this XML should not rely on any optional attribute being pr
     <xs:restriction base="xs:NMTOKEN">
     <xs:enumeration value="Exception" />
     <xs:enumeration value="Success" />
+    <xs:enumeration value="Unstable" />
     <xs:enumeration value="Failure" />
+    <xs:enumeration value="Aborted" />
+    <xs:enumeration value="Not Built" />
     <xs:enumeration value="Unknown" />
     </xs:restriction>
     </xs:simpleType>
@@ -85,6 +92,7 @@ Clients that consume this XML should not rely on any optional attribute being pr
     <xs:attribute name="lastBuildTime" type="xs:dateTime" use="required" />
     <xs:attribute name="nextBuildTime" type="xs:dateTime" use="optional" />
     <xs:attribute name="webUrl" type="xs:string" use="required" />
+    <xs:attribute name="buildUrl" type="xs:string" use="optional" />
     </xs:complexType>
     </xs:element>
     </xs:sequence>
