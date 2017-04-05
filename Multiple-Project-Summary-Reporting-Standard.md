@@ -21,11 +21,12 @@ name|description|type|required
 ----|-----------|----|--------
 name|the name of the project|string|yes
 activity|the current state of the project|string enum : Sleeping, Building, CheckingModifications|yes
-lastBuildStatus|a brief description of the last build|string enum : Success, Failure, Exception, Unknown|yes
+lastBuildStatus|a brief description of the last build|string enum : Success, Failure, Exception, Unstable, Aborted, Not Build, Unknown.|yes
 lastBuildLabel|a referential name for the last build|string|no
 lastBuildTime|when the last build occurred|DateTime|yes
 nextBuildTime|when the next build is scheduled to occur (or when the next check to see whether a build should be performed is scheduled to occur)|DateTime|no
 webUrl|a URL for where more detail can be found about this project|string (URL)|yes
+buildUrl|a URL to console log of a specific build|string (URL)|no
 
 Clients that consume this XML should not rely on any optional attribute being present, and should degrade their functionality gracefully.
 
