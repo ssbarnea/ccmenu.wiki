@@ -27,11 +27,12 @@ lastBuildTime|when the last build occurred|DateTime|yes
 nextBuildTime|when the next build is scheduled to occur (or when the next check to see whether a build should be performed is scheduled to occur)|DateTime|no
 webUrl|a URL for where more detail can be found about this project|string (URL)|yes
 buildUrl|a URL to console log of a specific build|string (URL)|no
+debugUrl|a URL that could an interactive debug session, most likely a ssh URI for connecting to the build. Because this is an URI/URL, it allows starting any kind of URI handler.|string (URL)|no
 
 Clients that consume this XML should not rely on any optional attribute being present, and should degrade their functionality gracefully.
 
 Version 2 of the schema adds:
-* optional buildUrl which can point to the console log of a specific build.
+* optional `buildUrl` and `debugUrl` which can point to the console log or an interactive ssh session for a specific build.
 * New status types for build: `Unstable`, `Aborted` and `Not Build`
 
 ### Example
@@ -94,6 +95,7 @@ Version 2 of the schema adds:
     <xs:attribute name="nextBuildTime" type="xs:dateTime" use="optional" />
     <xs:attribute name="webUrl" type="xs:string" use="required" />
     <xs:attribute name="buildUrl" type="xs:string" use="optional" />
+    <xs:attribute name="debugUrl" type="xs:string" use="optional" />
     </xs:complexType>
     </xs:element>
     </xs:sequence>
